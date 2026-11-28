@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="equipment_item_view_kanban" model="ir.ui.view">
+        <field name="name">equipment.item.view.kanban</field>
+        <field name="model">equipment.item</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="current_employee_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div>
+                            <div class="d-flex justify-content-between">
+                                <strong><field name="name"/></strong>
+                                <field name="state" widget="badge"
+                                       decoration-success="state == 'available'"
+                                       decoration-warning="state == 'on_loan'"/>
+                            </div>
+                            <div class="text-muted"><field name="serial_number"/></div>
+                            <div><field name="category_id"/></div>
+                            <div t-if="record.current_employee_id.raw_value" class="mt-1">
+                                <i class="fa fa-user me-1" title="Current holder"/>
+                                <field name="current_employee_id"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="equipment_item_view_list" model="ir.ui.view">
+        <field name="name">equipment.item.view.list</field>
+        <field name="model">equipment.item</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="serial_number"/>
+                <field name="part_number" optional="hide"/>
+                <field name="category_id"/>
+                <field name="current_employee_id"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'available'"
+                       decoration-warning="state == 'on_loan'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipment_item_view_form" model="ir.ui.view">
+        <field name="name">equipment.item.view.form</field>
+        <field name="model">equipment.item</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_loans" type="object" class="oe_stat_button" icon="fa-exchange">
+                            <field name="loan_count" widget="statinfo" string="Loans"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Dell Latitude 5440"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="serial_number"/>
+                            <field name="part_number"/>
+                            <field name="category_id"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="current_employee_id" invisible="not current_employee_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="equipment_item_view_search" model="ir.ui.view">
+        <field name="name">equipment.item.view.search</field>
+        <field name="model">equipment.item</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('serial_number', 'ilike', self)]"/>
+                <field name="category_id"/>
+                <field name="current_employee_id"/>
+                <filter name="available" string="Available" domain="[('state', '=', 'available')]"/>
+                <filter name="on_loan" string="On Loan" domain="[('state', '=', 'on_loan')]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_by_category" string="Category" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="equipment_item_action" model="ir.actions.act_window">
+        <field name="name">Equipment</field>
+        <field name="res_model">equipment.item</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a piece of equipment</p>
+            <p>Laptops, monitors, phones... anything employees can borrow.</p>
+        </field>
+    </record>
+</odoo>

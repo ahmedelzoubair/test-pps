@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_equipment_loan" model="ir.actions.report">
+        <field name="name">Loan Receipt</field>
+        <field name="model">equipment.loan</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">equipment_loan_management.report_equipment_loan</field>
+        <field name="report_file">equipment_loan_management.report_equipment_loan</field>
+        <field name="print_report_name">'Loan Receipt - %s' % object.name.replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_equipment_loan"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

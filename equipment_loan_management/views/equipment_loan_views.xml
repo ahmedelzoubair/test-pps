@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="equipment_loan_view_list" model="ir.ui.view">
+        <field name="name">equipment.loan.view.list</field>
+        <field name="model">equipment.loan</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="days_overdue">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="item_id"/>
+                <field name="date_out"/>
+                <field name="date_due"/>
+                <field name="date_returned" optional="hide"/>
+                <field name="days_overdue" invisible="not days_overdue" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'confirmed'"
+                       decoration-success="state == 'returned'"/>
+                <field name="is_overdue" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equipment_loan_view_form" model="ir.ui.view">
+        <field name="name">equipment.loan.view.form</field>
+        <field name="model">equipment.loan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="oe_highlight"
+                            invisible="state != 'draft'"
+                            groups="equipment_loan_management.group_equipment_manager"/>
+                    <button name="action_open_return_wizard" type="object" string="Return" class="oe_highlight"
+                            invisible="state != 'confirmed'"
+                            groups="equipment_loan_management.group_equipment_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('draft', 'confirmed')"
+                            groups="equipment_loan_management.group_equipment_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,returned"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Overdue" bg_color="text-bg-danger" invisible="not days_overdue"/>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state != 'draft'"/>
+                            <field name="item_id" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="date_out" readonly="state != 'draft'"/>
+                            <field name="date_due" readonly="state != 'draft'"/>
+                            <field name="date_returned" invisible="not date_returned"/>
+                            <field name="days_overdue" invisible="not days_overdue"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="notes" readonly="state not in ('draft', 'confirmed')"
+                                   groups="equipment_loan_management.group_equipment_manager"
+                                   placeholder="Accessories handed over, reason for the loan..."/>
+                            <field name="notes" readonly="state != 'draft'"
+                                   groups="!equipment_loan_management.group_equipment_manager"
+                                   placeholder="Accessories handed over, reason for the loan..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="equipment_loan_view_search" model="ir.ui.view">
+        <field name="name">equipment.loan.view.search</field>
+        <field name="model">equipment.loan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="item_id"/>
+                <filter name="my_loans" string="My Loans" domain="[('employee_id.user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="overdue" string="Overdue" domain="[('is_overdue', '=', True)]"/>
+                <separator/>
+                <filter name="on_loan" string="On Loan" domain="[('state', '=', 'confirmed')]"/>
+                <group>
+                    <filter name="group_by_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="equipment_loan_action" model="ir.actions.act_window">
+        <field name="name">Loans</field>
+        <field name="res_model">equipment.loan</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Request a piece of equipment</p>
+            <p>Pick an available item and the date you will bring it back.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Categories -->
+    <record id="equipment_category_laptops" model="equipment.category">
+        <field name="name">Laptops</field>
+    </record>
+    <record id="equipment_category_monitors" model="equipment.category">
+        <field name="name">Monitors</field>
+    </record>
+    <record id="equipment_category_phones" model="equipment.category">
+        <field name="name">Phones</field>
+    </record>
+    <record id="equipment_category_accessories" model="equipment.category">
+        <field name="name">Accessories</field>
+    </record>
+
+    <!-- Items -->
+    <record id="equipment_item_laptop_1" model="equipment.item">
+        <field name="name">Dell Latitude 5440</field>
+        <field name="serial_number">DL5440-0001</field>
+        <field name="part_number">LAT5440-I5-16</field>
+        <field name="category_id" ref="equipment_category_laptops"/>
+        <field name="description">Intel Core i5, 16 GB RAM, 512 GB SSD, with charger and bag.</field>
+    </record>
+    <record id="equipment_item_laptop_2" model="equipment.item">
+        <field name="name">Lenovo ThinkPad T14</field>
+        <field name="serial_number">TP-T14-0002</field>
+        <field name="part_number">21HD-T14-G4</field>
+        <field name="category_id" ref="equipment_category_laptops"/>
+        <field name="description">AMD Ryzen 7, 32 GB RAM, 1 TB SSD.</field>
+    </record>
+    <record id="equipment_item_laptop_3" model="equipment.item">
+        <field name="name">Apple MacBook Air 13"</field>
+        <field name="serial_number">MBA13-0003</field>
+        <field name="category_id" ref="equipment_category_laptops"/>
+    </record>
+    <record id="equipment_item_monitor_1" model="equipment.item">
+        <field name="name">Dell UltraSharp 27" U2723QE</field>
+        <field name="serial_number">U2723-0001</field>
+        <field name="category_id" ref="equipment_category_monitors"/>
+    </record>
+    <record id="equipment_item_monitor_2" model="equipment.item">
+        <field name="name">LG 24" 24MP400</field>
+        <field name="serial_number">LG24-0002</field>
+        <field name="category_id" ref="equipment_category_monitors"/>
+    </record>
+    <record id="equipment_item_phone_1" model="equipment.item">
+        <field name="name">Samsung Galaxy A54</field>
+        <field name="serial_number">SGA54-0001</field>
+        <field name="category_id" ref="equipment_category_phones"/>
+    </record>
+    <record id="equipment_item_phone_2" model="equipment.item">
+        <field name="name">Apple iPhone 13</field>
+        <field name="serial_number">IP13-0002</field>
+        <field name="category_id" ref="equipment_category_phones"/>
+    </record>
+    <record id="equipment_item_headset_1" model="equipment.item">
+        <field name="name">Jabra Evolve2 65 Headset</field>
+        <field name="serial_number">JBR65-0001</field>
+        <field name="category_id" ref="equipment_category_accessories"/>
+    </record>
+
+
+</odoo>

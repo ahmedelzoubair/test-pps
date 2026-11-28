@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="equipment_loan_menu_root"
+              name="Equipment Loan"
+              web_icon="equipment_loan_management,static/description/icon.png"
+              groups="group_equipment_user"
+              sequence="80"/>
+
+    <menuitem id="equipment_loan_menu"
+              name="Loans"
+              parent="equipment_loan_menu_root"
+              action="equipment_loan_action"
+              sequence="10"/>
+
+    <menuitem id="equipment_item_menu"
+              name="Equipment"
+              parent="equipment_loan_menu_root"
+              action="equipment_item_action"
+              sequence="20"/>
+
+    <menuitem id="equipment_loan_menu_config"
+              name="Configuration"
+              parent="equipment_loan_menu_root"
+              groups="group_equipment_manager"
+              sequence="100"/>
+
+    <menuitem id="equipment_category_menu"
+              name="Categories"
+              parent="equipment_loan_menu_config"
+              action="equipment_category_action"
+              groups="group_equipment_manager"
+              sequence="10"/>
+</odoo>

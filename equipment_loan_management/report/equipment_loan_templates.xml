@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_equipment_loan_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2>Loan Receipt <span t-field="o.name"/></h2>
+
+                <div class="row mt-4">
+                    <div class="col-6">
+                        <h5>Employee</h5>
+                        <div><strong t-field="o.employee_id.name"/></div>
+                        <div>Department: <span t-field="o.employee_id.department_id"/></div>
+                        <div>Job: <span t-field="o.employee_id.job_title"/></div>
+                    </div>
+                    <div class="col-6">
+                        <h5>Equipment</h5>
+                        <div><strong t-field="o.item_id.name"/></div>
+                        <div>Serial number: <span t-field="o.item_id.serial_number"/></div>
+                        <div>Category: <span t-field="o.item_id.category_id"/></div>
+                    </div>
+                </div>
+
+                <table class="table table-sm mt-4">
+                    <thead>
+                        <tr>
+                            <th>Loan Date</th>
+                            <th>Due Date</th>
+                            <th>Return Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span t-field="o.date_out"/></td>
+                            <td><span t-field="o.date_due"/></td>
+                            <td><span t-field="o.date_returned"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div t-if="o.notes" class="mt-3">
+                    <strong>Notes</strong>
+                    <p t-field="o.notes"/>
+                </div>
+
+                <div class="row" style="margin-top: 80px;">
+                    <div class="col-6">
+                        <div class="border-top border-dark pt-2 me-5">Employee signature</div>
+                        <div t-field="o.employee_id.name"/>
+                    </div>
+                    <div class="col-6">
+                        <div class="border-top border-dark pt-2 me-5">Equipment Manager signature</div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_equipment_loan">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="equipment_loan_management.report_equipment_loan_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

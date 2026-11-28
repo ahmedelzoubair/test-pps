@@ -1,0 +1,27 @@
+{
+    'name': 'Equipment Loan Management',
+    'version': '18.0.1.0.0',
+    'category': 'Human Resources',
+    'summary': 'Lend company equipment to employees and follow up on returns',
+    'depends': ['base', 'mail', 'hr'],
+    'data': [
+        'security/equipment_loan_groups.xml',
+        'security/ir.model.access.csv',
+        'security/equipment_loan_security.xml',
+        'data/ir_sequence_data.xml',
+        'data/ir_cron_data.xml',
+        'views/equipment_category_views.xml',
+        'views/equipment_item_views.xml',
+        'views/equipment_loan_views.xml',
+        'views/hr_employee_views.xml',
+        'wizard/equipment_loan_return_wizard_views.xml',
+        'report/equipment_loan_reports.xml',
+        'report/equipment_loan_templates.xml',
+        'views/equipment_loan_menus.xml',
+    ],
+    'demo': [
+        'demo/equipment_loan_demo.xml',
+    ],
+    'application': True,
+    'license': 'LGPL-3',
+}
